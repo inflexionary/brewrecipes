@@ -113,6 +113,41 @@ body { font-family: 'Lora', Georgia, serif; background: var(--bg); color: var(--
 .section-break { background: var(--text); color: var(--white); font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; padding: 0.7rem 1.25rem; margin-top: 0.75rem; }
 .section-break:first-child { margin-top: 0; }
 
+
+/* Keg labels (hex literals on purpose: these are printed, and must not depend on theme vars) */
+.lbl-open { display: block; width: 100%; margin: 0 0 0.75rem; padding: 0.75rem 1rem; background: #fdf3e7; border: 1.5px dashed #b06b08; border-radius: 8px; color: #b06b08; font-family: 'Oswald', sans-serif; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-align: center; }
+.lbl-open:active { background: #f9e7cf; }
+#labelsScreen { padding: 0 1rem 3rem; }
+.lbl-controls { background: #ffffff; border: 1px solid #ddd3c4; border-radius: 8px; padding: 0.5rem 0.75rem; margin: 1rem 0; }
+.lbl-ctl-top { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0 0.6rem; border-bottom: 1px solid #ddd3c4; margin-bottom: 0.25rem; }
+.lbl-total { font-family: 'Oswald', sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #3d3028; flex: 1; }
+.lbl-mini { background: #ffffff; border: 1.5px solid #b06b08; color: #b06b08; border-radius: 4px; padding: 0.25rem 0.6rem; font-family: 'Oswald', sans-serif; font-size: 0.75rem; cursor: pointer; }
+.lbl-ctl-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid #ece4d6; }
+.lbl-ctl-row:last-child { border-bottom: none; }
+.lbl-ctl-sw { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.15); flex-shrink: 0; }
+.lbl-ctl-name { flex: 1; font-size: 0.9rem; min-width: 0; }
+.lbl-ctl-ver { font-family: 'Oswald', sans-serif; font-size: 0.65rem; color: #5a4e44; letter-spacing: 0.08em; margin-left: 0.35rem; }
+.lbl-ctl-n { font-family: 'Oswald', sans-serif; font-size: 1.05rem; font-weight: 600; min-width: 26px; text-align: center; }
+.lbl-empty { text-align: center; color: #5a4e44; font-style: italic; padding: 2rem 0; }
+.lbl-sheet { overflow-x: auto; }
+.lbl-page { margin: 0 auto 1.25rem; font-size: 0; line-height: 0; background: #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+.lbl { display: inline-block; vertical-align: top; box-sizing: border-box; position: relative; overflow: hidden; border: 0.35mm dashed #8a7d70; background: #ffffff; color: #1c1714; padding: 3mm 3.5mm; font-size: 10pt; line-height: 1.2; font-family: 'Lora', Georgia, serif; }
+.lbl-punch { position: absolute; top: 3mm; right: 3mm; width: 4.5mm; height: 4.5mm; border: 0.3mm dashed #8a7d70; border-radius: 50%; }
+.lbl-head { padding-right: 8mm; height: 19mm; overflow: hidden; }
+.lbl-sw { float: left; width: 9mm; height: 9mm; border-radius: 50%; border: 0.4mm solid #1c1714; margin: 0.5mm 2.5mm 0 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lbl-name { font-family: 'Oswald', sans-serif; font-size: 15pt; font-weight: 700; line-height: 1.05; text-transform: uppercase; letter-spacing: 0.02em; }
+.lbl-sub { font-size: 7.5pt; font-style: italic; color: #3d3028; margin-top: 0.8mm; clear: none; }
+.lbl-vit { height: 10mm; border-top: 0.4mm solid #1c1714; border-bottom: 0.4mm solid #1c1714; font-size: 0; }
+.lbl-v { display: inline-block; width: 25%; text-align: center; padding-top: 1mm; vertical-align: top; }
+.lbl-vv { display: block; font-family: 'Oswald', sans-serif; font-size: 11pt; font-weight: 600; line-height: 1.1; }
+.lbl-vl { display: block; font-family: 'Oswald', sans-serif; font-size: 6pt; letter-spacing: 0.12em; text-transform: uppercase; color: #3d3028; line-height: 1.2; }
+.lbl-row { height: 7.5mm; font-size: 0; }
+.lbl-fld { display: inline-block; vertical-align: bottom; box-sizing: border-box; height: 7.5mm; border-bottom: 0.4mm solid #1c1714; padding-top: 3.5mm; font-family: 'Oswald', sans-serif; font-size: 6pt; letter-spacing: 0.12em; text-transform: uppercase; color: #3d3028; line-height: 1; }
+.lbl-fld.half { width: 48%; }
+.lbl-fld.gap { margin-left: 4%; }
+.lbl-fld.full { width: 100%; }
+.lbl-foot { font-family: 'Oswald', sans-serif; font-size: 6pt; letter-spacing: 0.1em; text-transform: uppercase; color: #5a4e44; margin-top: 1mm; line-height: 1.2; }
+
 @media (min-width: 720px) {
   .section-break { font-size: 1.2rem; padding: 0.8rem 1.75rem; }
   body { max-width: 960px; font-size: 18px; }
@@ -148,6 +183,11 @@ body { font-family: 'Lora', Georgia, serif; background: var(--bg); color: var(--
   @page { size: A4; margin: 12mm 10mm; }
   .hdr { position: static; box-shadow: none; }
   #backBtn, #printBtn, .scaler { display: none !important; }
+  body.labels-mode .hdr, body.labels-mode #homeScreen, body.labels-mode #detailScreen, body.labels-mode .lbl-controls { display: none !important; }
+  body.labels-mode #labelsScreen { padding: 0; }
+  .lbl-sheet { overflow: visible; }
+  .lbl-page { margin: 0 auto; box-shadow: none; page-break-after: always; break-after: page; }
+  .lbl-page:last-child { page-break-after: auto; break-after: auto; }
   body { background: white; max-width: 100%; font-size: 14.4pt; }
   .section-break { background: #111 !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 16.8pt; margin-top: 1rem; }
   .hero-ver { font-size: 13.2pt; border: 1.5pt solid #111 !important; color: #111 !important; background: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 2pt 6pt; }
@@ -173,6 +213,7 @@ body { font-family: 'Lora', Georgia, serif; background: var(--bg); color: var(--
 
 <div id="homeScreen">
   <div class="home-lbl" id="homeLbl">Sydney Water &middot; No-Chill Cube</div>
+  <button class="lbl-open" id="openLabels">&#127991; Keg labels &mdash; print &amp; laminate</button>
   <div id="recipeList"></div>
 </div>
 
@@ -221,6 +262,11 @@ body { font-family: 'Lora', Georgia, serif; background: var(--bg); color: var(--
   <div class="sec"><div class="sec-title">Steps</div><div id="dWaterSummary"></div><div id="dSteps"></div></div>
   <div class="sec"><div class="sec-title">Notes</div><div id="dNotes"></div></div>
   <div class="print-foot" id="dPrintFoot"></div>
+</div>
+
+<div id="labelsScreen" style="display:none;">
+  <div class="lbl-controls" id="lblControls"></div>
+  <div class="lbl-sheet" id="lblSheet"></div>
 </div>
 
 <script>
@@ -489,21 +535,26 @@ var DATA = [
     notes:[{b:'Substitutions from the source recipe.',t:' Crystal 150L and CaraBrown were not available, so Crystal 120 EBC plus 170g roast barley covers both the caramel depth and the colour. Munich stands in for CaraBrown\u2019s malty backbone. Rice hulls were dropped \u2014 no lautering aid on hand, so sparge slowly instead.'},{b:'Cocoa powder and head retention.',t:' Cocoa oils damage head retention. 190g is already generous \u2014 do not increase it. If head suffers on the next batch, cut to 120-150g.'},{b:'Coffee at kegging, not in the fermenter.',t:' Adding grounds to the fermenter extracts tannin and goes stale fast. Cold brew at kegging keeps it bright and lets you dose to taste.'},{b:'Bicarb is not optional.',t:' Chocolate malt and roast barley drag mash pH to ~4.8-5.0 without it.'}]
   },
 
-  { id:'porter', ver:'1.0', rev:'2026-09-16', name:'Porter', yeast:'London Fog / London ESB / S-04', style:'Porter',
-    desc:'Smooth and chocolate-forward with no roast bite. The defining difference from the stouts \u2014 chocolate malt carries the dark character alone, with no roast barley at all. Softer, rounder, and easier drinking.',
-    vitals:{og:'1.048',fg:'1.012'}, base:22,
-    // 15g Magnum @ 13.4% AA, util 0.27, 22L = 24.7 IBU ~ 25
-    // Grain bill designed at 72% efficiency. No roast barley \u2014 that is what separates this from the stouts.
+  { id:'mocha-porter', ver:'2.0', rev:'2026-12-07', name:'Mocha Porter', yeast:'London Fog / London ESB / S-04', style:'Robust Porter',
+    desc:'Robust porter with a mocha character that comes entirely from the malt bill — chocolate malt, Carapils and oats give smooth roast and body. No cocoa or coffee added. Adapted from Kabooby’s Mocha Porter (Aussie Home Brewer) using the malts and hops on hand.',
+    vitals:{og:'1.052',fg:'1.014'}, base:22,
+    // 22g Magnum @ 13.4% AA, util 0.27 = 36.2 IBU + 30g Amarillo cube @ 7.3% AA, util 0.15 = 14.9 IBU. Total ~51.
+    // Grain bill designed at 72% efficiency. Source: Kabooby's Mocha Porter, scaled 40L -> 22L.
+    // Substitutions: Carafa Special III folded into chocolate malt | Crystal 140 -> Crystal 120 | flaked oats -> rolled oats
+    // JWM malts -> Gladfield | Centennial + Perle (60/15/5) -> Magnum 60 + Amarillo cube | WLP002 -> London ESB / London Fog
     ingredients:[
       {group:'Grain',items:[
-        {n:'Gladfield American Ale Malt',a:3850,u:'g',p:'mash',ep:310,ebc:6},
-        {n:'Crystal Malt (~120 EBC)',a:350,u:'g',p:'mash',ep:290,ebc:120},
-        {n:'Chocolate Malt (750 EBC)',a:300,u:'g',p:'mash',ep:278,ebc:750},
-        {n:'Munich Malt',a:300,u:'g',p:'mash',ep:295,ebc:15}
+        {n:'Gladfield American Ale Malt',a:3350,u:'g',p:'mash',ep:310,ebc:6},
+        {n:'Munich Malt',a:550,u:'g',p:'mash',ep:295,ebc:15},
+        {n:'Rolled Oats (supermarket)',a:385,u:'g',p:'mash',ep:275,ebc:4},
+        {n:'Chocolate Malt (750 EBC)',a:520,u:'g',p:'mash',ep:278,ebc:750},
+        {n:'Gladfield Gladiator (Carapils)',a:250,u:'g',p:'mash',ep:285,ebc:4},
+        {n:'Crystal Malt (~120 EBC)',a:220,u:'g',p:'mash',ep:290,ebc:120}
       ]},
       {group:'Hops',items:[
-        {n:'Magnum 13.4% AA \u2014 60 min boil',a:15,u:'g',p:'boil',aa:13.4,util:0.27},
-        {n:'Whirlfloc tablet \u2014 10-15 min',a:0.5,u:'tab',p:'boil'}
+        {n:'Magnum 13.4% AA \u2014 60 min boil',a:22,u:'g',p:'boil',aa:13.4,util:0.27},
+        {n:'Whirlfloc tablet \u2014 10-15 min',a:0.5,u:'tab',p:'boil'},
+        {n:'Amarillo 7.3% AA \u2014 cube hop',a:30,u:'g',p:'cube',aa:7.3,util:0.15}
       ]},
       {group:'Yeast',items:[{n:'London Fog (White Labs) \u00B7 London ESB (Lallemand) \u2014 preferred. S-04 (Fermentis) \u00B7 Nottingham (Lallemand) for a cleaner profile',a:1,u:'pkt',p:'ferm'}]},
       {group:'Water Chemistry',items:[
@@ -516,25 +567,25 @@ var DATA = [
     phases:[
       {name:'Water Prep',s:'bd',p:'water',steps:[
         {t:'Neutralise chloramines',b:'Crush a Campden tablet and dissolve into your full water volume.'},
-        {t:'Add water minerals',b:'Dissolve bicarb, CaCl2, and gypsum into mash water. Less dark grain than a stout means slightly less pH drop, but bicarb is still needed. Target mash pH 5.3-5.5.'}
+        {t:'Add water minerals',b:'Dissolve bicarb, CaCl2, and gypsum into mash water. Dark malt is about 10% of the grist, so bicarb is needed to hold mash pH. Target mash pH 5.3-5.5.'}
       ]},
       {name:'Mash',s:'bd',p:'mash',steps:[
-        {t:'Mash at 67C for 60 min',b:'Higher mash temp builds the smooth body a porter wants.'},
+        {t:'Mash at 67C for 60 min',b:'Higher mash temp builds body. The source recipe finished at 1.012-1.017, so this is a full-bodied porter, not a dry one.'},
         {t:'Mash out at 75C for 10 min',b:''}
       ]},
-      {name:'Sparge',s:'bd',p:'',steps:[{t:'Sparge',b:'Target pre-boil volume appropriate to your cube size.'}]},
+      {name:'Sparge',s:'bd',p:'',steps:[{t:'Sparge slowly',b:'Rolled oats compact the grain bed \u2014 go slowly. Target pre-boil volume appropriate to your cube size.'}]},
       {name:'Boil',s:'bd',p:'boil',steps:[
-        {t:'60 min \u2014 Magnum',b:'At 60 minutes remaining, add Magnum. No further boil additions.'},
+        {t:'60 min \u2014 Magnum',b:'At 60 minutes remaining, add Magnum. It carries all of the boil bitterness.'},
         {t:'10-15 min \u2014 Whirlfloc',b:'Add Whirlfloc at 10-15 minutes remaining. Aids protein coagulation and hot break formation \u2014 clearer wort into the cube and a cleaner finished beer.'},
         {t:'Flameout \u2014 pump to cube immediately',b:''}
       ]},
-      {name:'Cube / No-Chill',s:'bd',p:'',steps:[
-        {t:'Fill cube completely \u2014 no headspace',b:'Fill to the very top, seal tightly. No cube hop needed for this style.'},
+      {name:'Cube / No-Chill',s:'bd',p:'cube',steps:[
+        {t:'Add Amarillo cube hop and seal',b:'As you fill the cube, add the Amarillo and fill to the very top. Seal tightly with no headspace. It stands in for the source recipe\u2019s 15 and 5 minute Centennial and Perle additions \u2014 about 15 IBU of bitterness plus a little citrus and floral lift.'},
         {t:'Cool to ambient temperature',b:''}
       ]},
       {name:'Fermentation',s:'ferm',p:'ferm',steps:[
         {t:'Transfer to fermenter at 19-20C',b:'Chill wort to 19-20C before transferring. London Fog and London ESB add soft stone fruit esters that suit a porter. S-04 or Nottingham give a cleaner result. Rehydrate according to packet instructions. Aerate well before sealing. Set spunding valve to 0 PSI. Do not set pressure for ale styles.'},
-        {t:'Ferment at 19-20C for 10-14 days',b:'Confirm completion with two stable gravity readings 48 hours apart. Target FG: 1.010-1.014.'}
+        {t:'Ferment at 19-20C for 10-14 days',b:'Confirm completion with two stable gravity readings 48 hours apart. Target FG: 1.012-1.016.'}
       ]},
       {name:'Packaging',s:'pkg',p:'',steps:[
         {t:'Cold crash to 2-4C for 48-72 hours',b:''},
@@ -542,7 +593,7 @@ var DATA = [
         {t:'Transfer and carbonate to 2.2-2.4 vol',b:'Lower carbonation suits the smooth malt character.'}
       ]}
     ],
-    notes:[{b:'No roast barley \u2014 this is the point.',t:' Chocolate malt alone gives cocoa and soft dark malt without the dry coffee bite of roast barley. That single omission is what makes this a porter and not a stout.'},{b:'Bicarb is not optional.',t:' Chocolate malt still drags mash pH down. Without bicarb you get thin astringent dark flavours.'},{b:'No cube hops.',t:' Dark malts carry everything.'}]
+    notes:[{b:'Where the mocha comes from.',t:' Chocolate malt, Carapils and oats — not cocoa or coffee. The source recipe adds neither. For literal mocha, cold brew at kegging works as in the Coffee Chocolate Stout.'},{b:'Adapted from Kabooby’s Mocha Porter (Aussie Home Brewer).',t:' Scaled from 40L to 22L. Carafa Special III is folded into the chocolate malt — the author notes the two are interchangeable. Joe White malts become Gladfield, Crystal 140 becomes Crystal 120, flaked oats become rolled oats, and WLP002 becomes London ESB or London Fog.'},{b:'Hops simplified.',t:' Centennial and Perle at 60, 15 and 5 minutes become Magnum at 60 plus an Amarillo cube hop. IBU lands around 51 on the book’s flat utilisation figures; the source reports 51-55.'},{b:'Bicarb is not optional.',t:' Roughly 10% dark malt drags mash pH down without it.'},{b:'This is a bitter, full porter.',t:' About 51 IBU with an FG of 1.012-1.016. If it is too sharp, cut the Magnum to 14g (about 38 IBU total) before changing anything else.'}]
   },
 
   { id:'helles', ver:'1.1', rev:'2026-09-16', name:'Munich Helles', yeast:'CS German / W-34/70 / Munich Classic', style:'Lager',
@@ -887,9 +938,137 @@ function preBoilTarget(fermentVol) {
   return Math.round((cube + TRUB + BOIL_OFF) * 10) / 10;
 }
 
+// --- Keg labels ------------------------------------------------------------
+// Tag size and sheet layout. COLS x ROWS must fit the printable area of the
+// page (A4 less the @page margins): COLS*W <= 190mm and ROWS*H <= 273mm.
+var LABEL_W_MM = 90, LABEL_H_MM = 65;
+var LABEL_COLS = 2, LABEL_ROWS = 4;
+var LABEL_MAX_COPIES = 12, LABEL_DEFAULT_COPIES = 1;
+var labelCopies = {};
+DATA.forEach(function(r) { labelCopies[r.id] = LABEL_DEFAULT_COPIES; });
+
+function labelTotal() {
+  var t = 0;
+  DATA.forEach(function(r) { t += labelCopies[r.id]; });
+  return t;
+}
+
+function setLabelCopies(id, n) {
+  labelCopies[id] = Math.max(0, Math.min(LABEL_MAX_COPIES, n));
+  renderLabels();
+}
+
+function buildLabel(r) {
+  var l = mk('div', 'lbl');
+  l.style.width = LABEL_W_MM + 'mm';
+  l.style.height = LABEL_H_MM + 'mm';
+  l.appendChild(mk('div', 'lbl-punch'));
+
+  var head = mk('div', 'lbl-head');
+  var sw = mk('div', 'lbl-sw'); sw.style.background = ebcToRgb(calcEbc(r));
+  head.appendChild(sw);
+  head.appendChild(mk('div', 'lbl-name', r.name));
+  head.appendChild(mk('div', 'lbl-sub', r.style + ' · ' + r.yeast));
+  l.appendChild(head);
+
+  var vit = mk('div', 'lbl-vit');
+  [['ABV', calcAbv(r).toFixed(1) + '%'], ['IBU', String(Math.round(calcIbu(r)))],
+   ['OG', r.vitals.og], ['FG', r.vitals.fg]].forEach(function(v) {
+    var c = mk('div', 'lbl-v');
+    c.appendChild(mk('span', 'lbl-vv', v[1]));
+    c.appendChild(mk('span', 'lbl-vl', v[0]));
+    vit.appendChild(c);
+  });
+  l.appendChild(vit);
+
+  function row(a, b) {
+    var rw = mk('div', 'lbl-row');
+    if (b) {
+      rw.appendChild(mk('div', 'lbl-fld half', a));
+      rw.appendChild(mk('div', 'lbl-fld half gap', b));
+    } else {
+      rw.appendChild(mk('div', 'lbl-fld full', a));
+    }
+    return rw;
+  }
+  l.appendChild(row('Brewed', 'Kegged'));
+  l.appendChild(row('Batch #', 'Tapped'));
+  l.appendChild(row('Notes'));
+  l.appendChild(mk('div', 'lbl-foot', 'v' + r.ver + ' · recipe revised ' + r.rev));
+  return l;
+}
+
+function renderLabels() {
+  var ctl = document.getElementById('lblControls');
+  var sheet = document.getElementById('lblSheet');
+  var perPage = LABEL_COLS * LABEL_ROWS;
+  var total = labelTotal();
+  var pages = Math.ceil(total / perPage);
+
+  ctl.innerHTML = '';
+  var top = mk('div', 'lbl-ctl-top');
+  top.appendChild(mk('div', 'lbl-total',
+    total + ' label' + (total === 1 ? '' : 's') + ' · ' + pages + ' page' + (pages === 1 ? '' : 's') +
+    ' (' + perPage + ' per A4)'));
+  var one = mk('button', 'lbl-mini', 'One each');
+  one.addEventListener('click', function() {
+    DATA.forEach(function(r) { labelCopies[r.id] = LABEL_DEFAULT_COPIES; });
+    renderLabels();
+  });
+  var none = mk('button', 'lbl-mini', 'Clear');
+  none.addEventListener('click', function() {
+    DATA.forEach(function(r) { labelCopies[r.id] = 0; });
+    renderLabels();
+  });
+  top.appendChild(one); top.appendChild(none);
+  ctl.appendChild(top);
+
+  DATA.forEach(function(r) {
+    var rw = mk('div', 'lbl-ctl-row');
+    var sw = mk('div', 'lbl-ctl-sw'); sw.style.background = ebcToRgb(calcEbc(r));
+    var nm = mk('div', 'lbl-ctl-name', r.name);
+    nm.appendChild(mk('span', 'lbl-ctl-ver', 'v' + r.ver));
+    var minus = mk('button', 'sc-btn', '−');
+    var n = mk('span', 'lbl-ctl-n', String(labelCopies[r.id]));
+    var plus = mk('button', 'sc-btn', '+');
+    minus.addEventListener('click', function() { setLabelCopies(r.id, labelCopies[r.id] - 1); });
+    plus.addEventListener('click', function() { setLabelCopies(r.id, labelCopies[r.id] + 1); });
+    rw.appendChild(sw); rw.appendChild(nm); rw.appendChild(minus); rw.appendChild(n); rw.appendChild(plus);
+    ctl.appendChild(rw);
+  });
+
+  sheet.innerHTML = '';
+  if (!total) {
+    sheet.appendChild(mk('div', 'lbl-empty', 'No labels selected — use + to add copies.'));
+    return;
+  }
+  var all = [];
+  DATA.forEach(function(r) {
+    for (var i = 0; i < labelCopies[r.id]; i++) all.push(r);
+  });
+  for (var p = 0; p < all.length; p += perPage) {
+    var page = mk('div', 'lbl-page');
+    page.style.width = (LABEL_COLS * LABEL_W_MM) + 'mm';
+    all.slice(p, p + perPage).forEach(function(r) { page.appendChild(buildLabel(r)); });
+    sheet.appendChild(page);
+  }
+}
+
+function openLabels() {
+  cur = null;
+  document.body.classList.add('labels-mode');
+  hide('homeScreen'); hide('detailScreen'); show('labelsScreen');
+  show('backBtn', 'inline-block');
+  show('printBtn', 'inline-block');
+  document.getElementById('hdrTitle').textContent = 'Keg Labels';
+  renderLabels();
+  window.scrollTo(0, 0);
+}
+
 function goHome() {
   cur = null;
-  show('homeScreen'); hide('detailScreen'); hide('backBtn'); hide('printBtn');
+  document.body.classList.remove('labels-mode');
+  show('homeScreen'); hide('detailScreen'); hide('labelsScreen'); hide('backBtn'); hide('printBtn');
   document.getElementById('hdrTitle').textContent = '\uD83C\uDF7A Brew Book';
 }
 
@@ -899,6 +1078,8 @@ function openRecipe(id) {
   if (!r) return;
   cur = r; curVol = DEFAULT_VOL; curEff = DEFAULT_EFF;
   buildDetail(r, curVol);
+  document.body.classList.remove('labels-mode');
+  hide('labelsScreen');
   hide('homeScreen');
   show('detailScreen');
   show('backBtn', 'inline-block');
@@ -1050,6 +1231,7 @@ function updateAmounts() {
 }
 
 document.getElementById('backBtn').addEventListener('click', goHome);
+document.getElementById('openLabels').addEventListener('click', openLabels);
 document.getElementById('printBtn').addEventListener('click', function() { window.print(); });
 document.getElementById('volDown').addEventListener('click', function() {
   if (curVol > VOL_MIN) { curVol--; document.getElementById('scVolDisplay').textContent = curVol + 'L'; updateAmounts(); }
